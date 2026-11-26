@@ -1,0 +1,39 @@
+# Byte-compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Uploads and data (kept locally, not in repo)
+data/uploads/
+data/doc_intelligence.db
+data/eval_report.json
+
+# Secrets
+.env
+
+# Build artifacts
+*.egg-info/
+dist/
+build/
+
+# Test/coverage
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
