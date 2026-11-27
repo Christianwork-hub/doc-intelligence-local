@@ -165,7 +165,7 @@ pytest tests/unit --cov=app --cov-report=html
 python -m app.evaluation.ragas_eval --golden tests/golden/golden_set.json
 ```
 
-Target di qualità su Mac M1 (8 GB RAM · llama3.2:3b):
+Test effettuati su Mac M1 2020 (8 GB RAM · llama3.2:3b):
 
 | Metrica | Target |
 |---|---|
