@@ -10,9 +10,8 @@ from app.guardrails.checks import (
     scrub_pii,
     validate_input,
 )
-from app.ingestion.chunker import TextChunk, chunk_pages
+from app.ingestion.chunker import chunk_pages
 from app.ingestion.parser import PageContent
-
 
 # ── Guardrail tests ───────────────────────────────────────────────────────────
 
@@ -120,7 +119,7 @@ class TestArithmeticValidation:
 
     def _make_invoice(self, **kwargs):
         """Build InvoiceExtraction inline to avoid database.py import."""
-        from app.core.models import InvoiceExtraction, InvoiceLineItem  # noqa: PLC0415
+        from app.core.models import InvoiceExtraction  # noqa: PLC0415
         return InvoiceExtraction(**kwargs)
 
     def test_mismatch_detected(self):

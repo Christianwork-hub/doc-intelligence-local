@@ -15,7 +15,7 @@ from langchain_ollama import OllamaLLM
 
 from app.core.config import get_settings
 from app.core.logging import get_logger
-from app.core.models import InvoiceExtraction, InvoiceLineItem
+from app.core.models import InvoiceExtraction
 
 logger = get_logger(__name__)
 

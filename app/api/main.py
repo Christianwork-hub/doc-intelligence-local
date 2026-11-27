@@ -8,8 +8,8 @@ from pathlib import Path
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
 from app.core.database import get_db, init_db
@@ -25,7 +25,6 @@ from app.core.models import (
     QueryRequest,
     QueryResponse,
 )
-from app.guardrails.checks import GuardrailViolation
 from app.ingestion.chunker import chunk_pages
 from app.ingestion.extractor import extract_invoice
 from app.ingestion.parser import parse_document

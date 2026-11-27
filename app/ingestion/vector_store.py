@@ -8,12 +8,12 @@ Supports:
 """
 from __future__ import annotations
 
-import uuid
 from typing import Any
 
 from langchain_ollama import OllamaEmbeddings
 from langchain_qdrant import QdrantVectorStore
-from qdrant_client import AsyncQdrantClient, QdrantClient, models as qmodels
+from qdrant_client import QdrantClient
+from qdrant_client import models as qmodels
 
 from app.core.config import get_settings
 from app.core.logging import get_logger
