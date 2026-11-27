@@ -9,6 +9,7 @@ Pages:
 from __future__ import annotations
 
 import json
+import os
 import time
 from pathlib import Path
 
@@ -17,7 +18,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-API_URL = "http://localhost:8000"
+API_URL = os.getenv("API_URL", "http://127.0.0.1:8001")
 
 st.set_page_config(
     page_title="Doc Intelligence Local",
