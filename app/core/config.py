@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -21,6 +22,8 @@ class Settings(BaseSettings):
     ollama_embed_model: str = "nomic-embed-text"
 
     # Qdrant
+    qdrant_mode: Literal["local", "server"] = "local"
+    qdrant_path: Path = Path("data/qdrant")
     qdrant_host: str = "localhost"
     qdrant_port: int = 6333
     qdrant_collection: str = "doc_intelligence"

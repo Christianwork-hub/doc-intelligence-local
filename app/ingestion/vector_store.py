@@ -8,6 +8,7 @@ Supports:
 """
 from __future__ import annotations
 
+from functools import lru_cache
 from typing import Any
 
 from langchain_ollama import OllamaEmbeddings
@@ -22,8 +23,12 @@ from app.ingestion.chunker import TextChunk
 logger = get_logger(__name__)
 
 
+@lru_cache(maxsize=1)
 def _get_sync_client() -> QdrantClient:
     s = get_settings()
+    if s.qdrant_mode == "local":
+        s.qdrant_path.mkdir(parents=True, exist_ok=True)
+        return QdrantClient(path=str(s.qdrant_path))
     return QdrantClient(host=s.qdrant_host, port=s.qdrant_port)
 
 
@@ -43,15 +48,14 @@ def ensure_collection() -> None:
             vectors_config=qmodels.VectorParams(size=768, distance=qmodels.Distance.COSINE),
         )
         logger.info("qdrant.collection_created", name=s.qdrant_collection)
-    client.close()
 
 
 def get_vector_store() -> QdrantVectorStore:
     s = get_settings()
-    return QdrantVectorStore.from_existing_collection(
-        embedding=_get_embeddings(),
+    return QdrantVectorStore(
+        client=_get_sync_client(),
         collection_name=s.qdrant_collection,
-        url=f"http://{s.qdrant_host}:{s.qdrant_port}",
+        embedding=_get_embeddings(),
     )
 
 
@@ -84,7 +88,6 @@ def delete_document(document_id: str) -> int:
             )
         ),
     )
-    client.close()
     logger.info("qdrant.deleted", document_id=document_id)
     return getattr(result, "deleted", 0)
 

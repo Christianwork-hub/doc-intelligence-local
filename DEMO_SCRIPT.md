@@ -7,10 +7,10 @@
 
 ```bash
 # Terminale 1
-uvicorn app.api.main:app --reload --port 8000
+make api
 
 # Terminale 2
-streamlit run app/ui/streamlit_app.py
+make ui
 
 # Carica i documenti demo:
 # fattura_acme_2024.pdf → categoria: invoice
@@ -92,7 +92,7 @@ streamlit run app/ui/streamlit_app.py
 
 > "Lo stack è completamente locale: Ollama per il modello linguistico,
 > Qdrant come database vettoriale, FastAPI come backend, Streamlit come interfaccia.
-> Un solo comando Docker Compose per avviarlo.
+> Qdrant salva i dati sul disco locale senza richiedere un servizio separato.
 > Il codice e la documentazione sono disponibili nel link in descrizione."
 
 ---
@@ -100,7 +100,7 @@ streamlit run app/ui/streamlit_app.py
 ## 📋 Checklist pre-registrazione
 
 - [ ] Ollama running: `ollama serve`
-- [ ] Qdrant running: `docker ps | grep qdrant`
+- [ ] Qdrant embedded initialized by the API
 - [ ] API running: `curl http://localhost:8000/health`
 - [ ] UI running: http://localhost:8501
 - [ ] Tutti e 3 i documenti caricati e in stato ✅

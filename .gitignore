@@ -12,6 +12,7 @@ env/
 # User data and local databases
 data/uploads/
 data/doc_intelligence.db
+data/qdrant/
 data/eval_report.json
 data/.DS_Store
 

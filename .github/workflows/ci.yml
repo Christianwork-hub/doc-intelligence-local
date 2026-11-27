@@ -39,17 +39,3 @@ jobs:
         with:
           file: coverage.xml
           fail_ci_if_error: false
-
-  docker-build:
-    name: Docker Build Check
-    runs-on: ubuntu-latest
-    needs: lint-and-test
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Build API image
-        run: docker build --target api -t doc-intelligence-api:ci .
-
-      - name: Build UI image
-        run: docker build --target ui -t doc-intelligence-ui:ci .
