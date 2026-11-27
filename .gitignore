@@ -1,39 +1,41 @@
-# Byte-compiled files
+
+# Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
 .Python
 
-# Virtual environment
+# Virtual environments
 .venv/
 venv/
 env/
 
-# Uploads and data (kept locally, not in repo)
+# User data and local databases
 data/uploads/
 data/doc_intelligence.db
 data/eval_report.json
+data/.DS_Store
 
 # Secrets
 .env
+.env.*
+
+# Keep the example environment file
+!.env.example
 
 # Build artifacts
 *.egg-info/
 dist/
 build/
 
-# Test/coverage
+# Tests and coverage
 .coverage
 coverage.xml
 htmlcov/
 .pytest_cache/
 
-# OS
+# OS and IDE
 .DS_Store
 Thumbs.db
-
-# IDE
 .vscode/
 .idea/
 *.swp

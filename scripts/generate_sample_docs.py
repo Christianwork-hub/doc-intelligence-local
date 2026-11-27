@@ -25,12 +25,12 @@ styles = getSampleStyleSheet()
 
 
 def build_invoice() -> None:
-    """SYNTHETIC invoice — Acme SRL."""
+    """SYNTHETIC invoice — Demo Company SRL."""
     doc = SimpleDocTemplate(str(OUT / "fattura_acme_2024.pdf"), pagesize=A4)
     story = []
 
-    story.append(Paragraph("<b>ACME SRL</b>", styles["Title"]))
-    story.append(Paragraph("Via Roma 1, 20100 Milano — P.IVA IT01234567890", styles["Normal"]))
+    story.append(Paragraph("<b>Demo Company SRL</b>", styles["Title"]))
+    story.append(Paragraph("Via Roma 1, 20100 Milano — 	P.IVA DEMO", styles["Normal"]))
     story.append(Spacer(1, 0.5 * cm))
 
     story.append(Paragraph("[DOCUMENTO SINTETICO — SOLO PER TEST]", styles["Italic"]))
@@ -40,8 +40,8 @@ def build_invoice() -> None:
         ["Numero fattura:", "INV-2024-042"],
         ["Data emissione:", "15 novembre 2024"],
         ["Data scadenza:", "15 dicembre 2024"],
-        ["Cliente:", "Beta SpA, Via Milano 5, Roma"],
-        ["P.IVA cliente:", "IT09876543210"],
+        ["Cliente:", "Cliente Demo SpA, Via Milano 5, Roma"],
+        ["P.IVA cliente:", "P.IVA DEMO CLIENTE"],
     ]
     info_table = Table(info_data, colWidths=[5 * cm, 10 * cm])
     info_table.setStyle(TableStyle([
@@ -84,10 +84,10 @@ def build_invoice() -> None:
     ]))
     story.append(totals_table)
     story.append(Spacer(1, 0.5 * cm))
-    story.append(Paragraph("Pagamento: Bonifico bancario — IBAN IT60X0542811101000000123456", styles["Normal"]))
+    story.append(Paragraph("Pagamento: Bonifico bancario — IBAN [IBAN_DI_TEST]", styles["Normal"]))
 
     doc.build(story)
-    print("✅ fattura_acme_2024.pdf")
+    print("✅ fattura_demo_2024.pdf")
 
 
 def build_contract() -> None:
@@ -100,7 +100,7 @@ def build_contract() -> None:
     story.append(Spacer(1, 0.5 * cm))
 
     clauses = [
-        ("Art. 1 — Parti", "Il presente contratto è stipulato tra TechPartner Srl (Fornitore) e Gamma SpA (Cliente)."),
+        ("Art. 1 — Parti", "Il presente contratto è stipulato tra TechPartner Demo Srl (Fornitore) e Gamma Demo SpA (Cliente)."),
         ("Art. 2 — Oggetto", "Il Fornitore si impegna a erogare servizi di sviluppo software e consulenza AI."),
         ("Art. 3 — Durata", "Il contratto ha una durata di 12 mesi a partire dal 1 gennaio 2025. "
                             "Potrà essere rinnovato tacitamente per ulteriori 12 mesi salvo disdetta."),
@@ -142,7 +142,7 @@ def build_manual() -> None:
          "Verificare che il LED verde sia acceso."),
         ("3. Prima accensione",
          "Al primo avvio il dispositivo richiede la configurazione della rete. Accedere all'interfaccia "
-         "web all'indirizzo 192.168.1.1 con credenziali admin/admin (da modificare)."),
+         "web all'indirizzo 192.168.1.1 con credenziali USERNAME_DI_TEST/PASSWORD_DI_TEST (da modificare)."),
         ("4. Reset del dispositivo",
          "Per resettare il dispositivo XR-200 tenere premuto il tasto RESET per 5 secondi. "
          "Il LED lampeggerà in rosso 3 volte e il dispositivo si riavvierà con le impostazioni di fabbrica."),
